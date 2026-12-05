@@ -1,0 +1,22 @@
+name: "CI Pipeline"
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Run CI check
+        run: |
+          echo "CI Pipeline executed successfully on branch: ${{ github.ref }}"
